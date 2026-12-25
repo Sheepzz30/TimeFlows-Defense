@@ -1,0 +1,41 @@
+{
+  "model": "LeNet-5 teaching implementation",
+  "framework": "2.6.0+cu124",
+  "device": "cpu",
+  "seed": 42,
+  "train_samples": 2000,
+  "train_samples_per_class": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "test_samples": 10000,
+  "epochs": 15,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "optimizer": "Adam",
+  "loss": "CrossEntropyLoss",
+  "train_seconds": 7.344404700000002,
+  "test_loss": 0.20598265414237976,
+  "test_correct": 9402,
+  "test_accuracy": 0.9402,
+  "per_class_accuracy": [
+    0.9765306115150452,
+    0.9841409921646118,
+    0.9186046719551086,
+    0.9237623810768127,
+    0.9429734945297241,
+    0.9383407831192017,
+    0.9519832730293274,
+    0.9377431869506836,
+    0.9034907817840576,
+    0.9197224974632263
+  ]
+}

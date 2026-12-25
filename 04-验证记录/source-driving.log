@@ -1,0 +1,16 @@
+cwd=F:\综设\综设课题\项目文件\基本任务4
+python -B -c import os,sys,unittest; h=os.add_dll_directory(r'D:\anaconda\Library\bin'); s=unittest.defaultTestLoader.discover('tests'); sys.exit(not unittest.TextTestRunner(verbosity=2).run(s).wasSuccessful())
+test_invalid_frame_stops (test_driving.PilotTests) ... ok
+test_nonfinite_prediction_stops (test_driving.PilotTests) ... ok
+test_shutdown_stops (test_driving.PilotTests) ... ok
+test_training_and_runtime_share_preprocessing (test_driving.PilotTests) ... ok
+test_valid_image_produces_bounded_controls (test_driving.PilotTests) ... ok
+test_vehicle_wiring (test_driving.PilotTests) ... ok
+test_changed_training_csv_is_excluded_even_with_same_weight (test_evidence.EvidenceTests) ... ok
+test_replaced_weight_does_not_relabel_previous_evidence (test_evidence.EvidenceTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.759s
+
+OK
+exit=0

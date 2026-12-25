@@ -1,0 +1,48 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 176
+skinparam backgroundColor white
+skinparam ArrowColor #374D61
+skinparam DefaultFontColor #182634
+skinparam ClassBackgroundColor #F1F6F9
+skinparam ClassBorderColor #587187
+skinparam ComponentBackgroundColor #F1F6F9
+skinparam PackageBackgroundColor #FBFCFE
+skinparam ParticipantBackgroundColor #EAF1F5
+skinparam ParticipantBorderColor #587187
+skinparam ActivityBackgroundColor #F1F6F9
+skinparam ConditionEndStyle diamond
+skinparam sequenceMessageAlign center
+skinparam nodesep 24
+skinparam ranksep 38
+actor "开发者" as Dev
+participant "train()" as Train
+participant "DataLoader" as Loader
+participant "SteeringCNN" as Model
+participant "Adam" as Adam
+participant "损失变量" as Loss
+Dev -> Train : train(45, staging)
+Train -> Train : 预处理，按路点划分
+loop 每轮
+  Train -> Loader : 迭代批次
+  loop 每批
+    Loader --> Train : images, steering
+    Train -> Adam : zero_grad()
+    Train -> Model : model(images)
+    Model --> Train : prediction
+    Train -> Train : 计算均方误差
+    Train -> Loss : backward()
+    Train -> Adam : step()
+    Train -> Train : 按批大小累加 MSE
+  end
+  Train -> Model : no_grad 下预测验证集
+  Model --> Train : prediction
+  Train -> Train : 记录 MSE、MAE
+  opt (MSE, MAE) 更小
+    Train -> Model : save_weights(暂存路径)
+  end
+end
+@enduml

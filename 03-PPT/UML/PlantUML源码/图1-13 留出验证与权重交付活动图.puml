@@ -1,0 +1,40 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 176
+skinparam backgroundColor white
+skinparam ArrowColor #374D61
+skinparam DefaultFontColor #182634
+skinparam ClassBackgroundColor #F1F6F9
+skinparam ClassBorderColor #587187
+skinparam ComponentBackgroundColor #F1F6F9
+skinparam PackageBackgroundColor #FBFCFE
+skinparam ParticipantBackgroundColor #EAF1F5
+skinparam ParticipantBorderColor #587187
+skinparam ActivityBackgroundColor #F1F6F9
+skinparam ConditionEndStyle diamond
+skinparam sequenceMessageAlign center
+skinparam nodesep 24
+skinparam ranksep 38
+start
+:每轮在同赛道按路点留出的验证集上\n以 no_grad 执行预测;
+:计算 MSE、MAE，更新训练记录;
+if (当前检查点更优？) then ([是])
+  :记录轮次并保存具名权重;
+endif
+:训练结束后读取选定的 NPZ\n计算 SHA-256 并重载同结构模型;
+if (参数名称与形状匹配？) then ([是])
+  :在同一验证集复算 MSE 和 MAE;
+else ([否])
+  :终止权重交付;
+  stop
+endif
+if (两项误差均通过数值复核？) then ([是])
+  :写入模型、逐轮 CSV 和指标 JSON\n绑定模型与训练 CSV 的 SHA-256;
+else ([否])
+  :终止权重交付;
+endif
+stop
+@enduml

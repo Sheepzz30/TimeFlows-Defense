@@ -1,0 +1,20 @@
+digraph TimeFlows {
+  rankdir=LR;
+  f0 [label="SoftmaxCrossEntropy", shape=box];
+  v1 -> f0 [label="0"];
+  f0 -> v0;
+  v0 [label="mean cross entropy\nshape=()", shape=ellipse];
+  f1 [label="Add", shape=box];
+  v2 -> f1 [label="0"];
+  v3 -> f1 [label="1"];
+  f1 -> v1;
+  v1 [label="2 x 3 logits\nshape=(2, 3)", shape=ellipse];
+  f2 [label="MatMul", shape=box];
+  v4 -> f2 [label="0"];
+  v5 -> f2 [label="1"];
+  f2 -> v2;
+  v2 [label="v2\nshape=(2, 3)", shape=ellipse];
+  v4 [label="input batch\nshape=(2, 4)", shape=ellipse];
+  v5 [label="weight\nshape=(4, 3)", shape=ellipse];
+  v3 [label="bias\nshape=(3,)", shape=ellipse];
+}

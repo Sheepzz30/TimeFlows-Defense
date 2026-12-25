@@ -1,0 +1,4 @@
+PASS: recorded gradient tolerances, negative control and state checks
+PASS: validation/test separation, overfit and early-checkpoint comparison
+PASS: gradient suppression, explosion and finite scale control
+PASS: matched prefix, loss rebounds at high rate, and recovery

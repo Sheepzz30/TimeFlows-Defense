@@ -1,0 +1,8 @@
+cwd=F:\综设\综设课题\项目文件\基本任务2_3
+python -B verify_results.py
+PASS iris_linear: checkpoint reload, 27/30, CSV and confusion matrix agree
+PASS iris_logistic: checkpoint reload, 30/30, CSV and confusion matrix agree
+PASS mnist_cnn: checkpoint reload, 9494/10000, CSV and confusion matrix agree
+PASS: no torch / tensorflow / paddle / dezero / sklearn imported
+ALL INTEGRATION CHECKS PASSED
+exit=0

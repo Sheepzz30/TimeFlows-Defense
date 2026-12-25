@@ -1,0 +1,82 @@
+{
+  "nodes": {
+    "f0": {
+      "kind": "function",
+      "type": "SoftmaxCrossEntropy",
+      "output": "v0"
+    },
+    "v0": {
+      "kind": "variable",
+      "name": "mean cross entropy",
+      "shape": [],
+      "creator": "f0"
+    },
+    "f1": {
+      "kind": "function",
+      "type": "Add",
+      "output": "v1"
+    },
+    "v1": {
+      "kind": "variable",
+      "name": "2 x 3 logits",
+      "shape": [
+        2,
+        3
+      ],
+      "creator": "f1"
+    },
+    "f2": {
+      "kind": "function",
+      "type": "MatMul",
+      "output": "v2"
+    },
+    "v2": {
+      "kind": "variable",
+      "name": null,
+      "shape": [
+        2,
+        3
+      ],
+      "creator": "f2"
+    },
+    "v4": {
+      "kind": "variable",
+      "name": "input batch",
+      "shape": [
+        2,
+        4
+      ],
+      "creator": null
+    },
+    "v5": {
+      "kind": "variable",
+      "name": "weight",
+      "shape": [
+        4,
+        3
+      ],
+      "creator": null
+    },
+    "v3": {
+      "kind": "variable",
+      "name": "bias",
+      "shape": [
+        3
+      ],
+      "creator": null
+    }
+  },
+  "ordered_inputs": {
+    "f0": [
+      "v1"
+    ],
+    "f1": [
+      "v2",
+      "v3"
+    ],
+    "f2": [
+      "v4",
+      "v5"
+    ]
+  }
+}

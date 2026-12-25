@@ -1,0 +1,45 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 176
+skinparam backgroundColor white
+skinparam ArrowColor #374D61
+skinparam DefaultFontColor #182634
+skinparam ClassBackgroundColor #F1F6F9
+skinparam ClassBorderColor #587187
+skinparam ComponentBackgroundColor #F1F6F9
+skinparam PackageBackgroundColor #FBFCFE
+skinparam ParticipantBackgroundColor #EAF1F5
+skinparam ParticipantBorderColor #587187
+skinparam ActivityBackgroundColor #F1F6F9
+skinparam ConditionEndStyle diamond
+skinparam sequenceMessageAlign center
+skinparam nodesep 24
+skinparam ranksep 38
+start
+:检查求导标记、种子和形状;
+if (输入合法？) then ([是])
+else ([否])
+  :抛出 RuntimeError 或 ValueError;
+  stop
+endif
+if (输出为叶子？) then ([是])
+  :累加种子到 grad;
+  stop
+else ([否])
+  :初始化 adjoints、pending、visited\n登记创建者;
+endif
+while (pending 非空？) is ([是])
+  :取出代次最大的 Function\n读取输出梯度并按 retain_grad 处理;
+  :执行局部 backward，核对梯度数目\n并校验参与求导的输入梯度形状;
+  if (返回梯度有效？) then ([是])
+    :对需要梯度的输入累加贡献\n叶子使用 grad，中间变量使用 adjoints\n待处理创建者按代次入队并去重;
+  else ([否])
+    :抛出 RuntimeError;
+    stop
+  endif
+endwhile ([否])
+stop
+@enduml

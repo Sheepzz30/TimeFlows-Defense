@@ -1,0 +1,16 @@
+{
+  "framework": "TimeFlows",
+  "scene": "warehouse",
+  "train_frames": 1184,
+  "validation_frames": 200,
+  "validation_rule": "node index % 7 == 3",
+  "epochs": 45,
+  "selected_epoch": 44,
+  "validation_mse": 0.011707396246492863,
+  "validation_mae": 0.0802416130900383,
+  "zero_steering_mse": 0.19955292344093323,
+  "checkpoint_reload_verified": true,
+  "training_seconds": 7.41,
+  "model_sha256": "5cc32662a052c678c9aee2a872963444824dbe5e3c36bc821e85d03e202b648c",
+  "training_csv_sha256": "5c097866905ca57842f60816da8041e95705625c297273634a641c8a4823c2b8"
+}

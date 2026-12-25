@@ -1,0 +1,32 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 176
+skinparam backgroundColor white
+skinparam ArrowColor #374D61
+skinparam DefaultFontColor #182634
+skinparam ClassBackgroundColor #F1F6F9
+skinparam ClassBorderColor #587187
+skinparam ComponentBackgroundColor #F1F6F9
+skinparam PackageBackgroundColor #FBFCFE
+skinparam ParticipantBackgroundColor #EAF1F5
+skinparam ParticipantBorderColor #587187
+skinparam ActivityBackgroundColor #F1F6F9
+skinparam ConditionEndStyle diamond
+skinparam sequenceMessageAlign center
+skinparam nodesep 24
+skinparam ranksep 38
+start
+:按仓库赛道路点与位姿采集 RGB\n计算纯跟踪转向标签并保存 NPZ;
+:灰度、裁剪、缩放至 64×32 并归一化;
+:按 node % 7 == 3 留出 200 帧\n其余 1,184 帧用于训练;
+:初始化 SteeringCNN 与 Adam\n批大小 32，学习率 0.001;
+while (还有训练轮次？) is ([有])
+  :批内清梯度、求 MSE、反向及更新;
+  :汇总训练 MSE 与留出 MSE、MAE\n按验证指标暂存最优权重;
+endwhile ([无])
+:重载复核并写入权重与训练记录;
+stop
+@enduml

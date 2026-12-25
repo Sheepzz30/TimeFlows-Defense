@@ -1,0 +1,10 @@
+PASS: exactly 2000 unique training samples, 200 per digit, reproducible indices
+PASS: reloaded checkpoint independently reproduces 9402/10000 test predictions
+PASS: training loss decreases and result artifacts agree
+Predicted digit: 7
+Model probability: 99.82%
+True digit: 7 | Correct: True
+Predicted digit: 7
+Model probability: 99.82%
+PASS: local white-background image with --invert predicts 7
+ALL CHECKS PASSED

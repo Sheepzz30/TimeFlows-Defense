@@ -1,0 +1,46 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 176
+skinparam backgroundColor white
+skinparam ArrowColor #374D61
+skinparam DefaultFontColor #182634
+skinparam ClassBackgroundColor #F1F6F9
+skinparam ClassBorderColor #587187
+skinparam ComponentBackgroundColor #F1F6F9
+skinparam PackageBackgroundColor #FBFCFE
+skinparam ParticipantBackgroundColor #EAF1F5
+skinparam ParticipantBorderColor #587187
+skinparam ActivityBackgroundColor #F1F6F9
+skinparam ConditionEndStyle diamond
+skinparam sequenceMessageAlign center
+skinparam nodesep 24
+skinparam ranksep 38
+hide circle
+class "Variable" as VNode {
+  + data : ndarray
+  + grad : ndarray | None
+  + requires_grad : bool
+  + generation : int
+  + backward(grad=None, retain_grad=False)
+  + cleargrad()
+  + detach() : Variable
+}
+class "Parameter" as PNode
+abstract class "Function\n{abstract}" as Fn {
+  + generation : int
+  + __call__(*values) : Variable
+  + forward(*inputs)
+  + backward(gradient)
+}
+class Config {
+  {static} + enable_backprop : bool
+}
+VNode <|-down- PNode
+VNode -right-> "0..1" Fn : creator
+Fn -left-> "1..*" VNode : inputs {ordered, nonunique}
+Fn -left-> "0..1" VNode : output（弱引用）
+Fn ..> Config : 检查建图开关
+@enduml

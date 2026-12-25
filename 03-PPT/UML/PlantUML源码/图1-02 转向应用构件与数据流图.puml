@@ -1,0 +1,46 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 176
+skinparam backgroundColor white
+skinparam ArrowColor #374D61
+skinparam DefaultFontColor #182634
+skinparam ClassBackgroundColor #F1F6F9
+skinparam ClassBorderColor #587187
+skinparam ComponentBackgroundColor #F1F6F9
+skinparam PackageBackgroundColor #FBFCFE
+skinparam ParticipantBackgroundColor #EAF1F5
+skinparam ParticipantBorderColor #587187
+skinparam ActivityBackgroundColor #F1F6F9
+skinparam ConditionEndStyle diamond
+skinparam sequenceMessageAlign center
+skinparam nodesep 24
+skinparam ranksep 38
+top to bottom direction
+package "采训" {
+  component "collect\n采样与纯跟踪标注" as Collect
+  artifact "采样 NPZ\n图像、转向、路点" as Samples
+  component "train\n按路点划分、训练与重载" as Train
+  Collect --> Samples : 写入
+  Samples --> Train : 读取
+}
+artifact "模型 NPZ 与训练记录\n权重和 CSV 指纹" as Weights
+package "闭环" {
+  component "drive\n按帧调用转向模型" as Drive
+  artifact "指标、遥测、验证图" as Evidence
+  Drive --> Evidence : 发布
+}
+component "DonkeySim" as Sim
+component "本机 Web 控制器" as Web
+Sim --> Collect : 帧、位姿及路点
+Train --> Weights : 发布
+Weights --> Drive : 加载
+Web --> Drive : 模式
+Drive <--> Sim : 帧、遥测及控制
+note right of Weights
+  train 与 drive 复用 pilot.py
+  的图像预处理和 SteeringCNN。
+end note
+@enduml

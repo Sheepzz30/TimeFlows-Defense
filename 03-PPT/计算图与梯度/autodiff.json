@@ -1,0 +1,267 @@
+{
+  "graphs": {
+    "shared_value": 22.0,
+    "shared_gradient": 37.0,
+    "mini_batch_loss": 1.2086161954841772
+  },
+  "gradient_check": {
+    "eps": 1e-05,
+    "atol": 2e-06,
+    "rtol": 2e-05,
+    "cases": {
+      "shared": {
+        "seed": 1.0,
+        "inputs": [
+          {
+            "analytical": 37.0,
+            "central_difference": 37.000000001086164,
+            "max_absolute_error": 1.0861640475923195e-09,
+            "max_error_to_tolerance_ratio": 1.463832948194771e-06
+          }
+        ],
+        "rejected": false,
+        "error": null
+      },
+      "vector": {
+        "seed": [
+          [
+            2.0,
+            -0.75
+          ]
+        ],
+        "inputs": [
+          {
+            "analytical": [
+              [
+                0.9812198728322983,
+                0.56123848259449
+              ]
+            ],
+            "central_difference": [
+              [
+                0.9812198728281761,
+                0.5612384825964822
+              ]
+            ],
+            "max_absolute_error": 4.122147068130744e-12,
+            "max_error_to_tolerance_ratio": 1.9062482903446507e-07
+          },
+          {
+            "analytical": [
+              [
+                1.2,
+                -0.44999999999999996
+              ],
+              [
+                -0.4,
+                0.15000000000000002
+              ]
+            ],
+            "central_difference": [
+              [
+                1.2000000000012,
+                -0.44999999999628665
+              ],
+              [
+                -0.4000000000004,
+                0.14999999999598668
+              ]
+            ],
+            "max_absolute_error": 4.013345211717478e-12,
+            "max_error_to_tolerance_ratio": 8.026690423563811e-07
+          }
+        ],
+        "rejected": false,
+        "error": null
+      },
+      "broadcast": {
+        "seed": 1.0,
+        "inputs": [
+          {
+            "analytical": [
+              [
+                0.5,
+                -1.0,
+                1.5
+              ],
+              [
+                0.5,
+                -1.0,
+                1.5
+              ]
+            ],
+            "central_difference": [
+              [
+                0.4999999999810711,
+                -0.9999999999621422,
+                1.5000000001208489
+              ],
+              [
+                0.4999999999810711,
+                -0.9999999999621422,
+                1.4999999999432132
+              ]
+            ],
+            "max_absolute_error": 1.2084888645347291e-10,
+            "max_error_to_tolerance_ratio": 3.7765277013857856e-06
+          },
+          {
+            "analytical": [
+              5.0,
+              7.0,
+              9.0
+            ],
+            "central_difference": [
+              4.999999999988347,
+              7.0000000000902665,
+              9.000000000014552
+            ],
+            "max_absolute_error": 9.026646097254343e-11,
+            "max_error_to_tolerance_ratio": 6.356793026154635e-07
+          }
+        ],
+        "rejected": false,
+        "error": null
+      },
+      "convolution": {
+        "seed": [
+          [
+            [
+              [
+                0.1,
+                0.30000000000000004,
+                0.5
+              ],
+              [
+                0.7,
+                0.9,
+                1.1
+              ]
+            ]
+          ]
+        ],
+        "inputs": [
+          {
+            "analytical": [
+              [
+                [
+                  [
+                    0.020000000000000004,
+                    0.13,
+                    0.31000000000000005,
+                    0.35
+                  ],
+                  [
+                    0.35,
+                    0.24000000000000002,
+                    0.28,
+                    -0.33
+                  ],
+                  [
+                    0.13999999999999999,
+                    0.6699999999999999,
+                    0.8500000000000001,
+                    0.77
+                  ]
+                ]
+              ]
+            ],
+            "central_difference": [
+              [
+                [
+                  [
+                    0.020000000011677344,
+                    0.1299999999870849,
+                    0.31000000000336314,
+                    0.34999999998230885
+                  ],
+                  [
+                    0.34999999998230885,
+                    0.24000000000690133,
+                    0.28000000003025605,
+                    -0.329999999992836
+                  ],
+                  [
+                    0.13999999999292356,
+                    0.6699999999915107,
+                    0.8500000000299933,
+                    0.769999999983284
+                  ]
+                ]
+              ]
+            ],
+            "max_absolute_error": 3.025601991168969e-11,
+            "max_error_to_tolerance_ratio": 4.865558187357862e-06
+          },
+          {
+            "analytical": [
+              [
+                [
+                  [
+                    1.3900000000000001,
+                    1.6600000000000001
+                  ],
+                  [
+                    2.6,
+                    2.96
+                  ]
+                ]
+              ]
+            ],
+            "central_difference": [
+              [
+                [
+                  [
+                    1.3899999999900101,
+                    1.659999999992223
+                  ],
+                  [
+                    2.599999999985947,
+                    2.959999999974094
+                  ]
+                ]
+              ]
+            ],
+            "max_absolute_error": 2.5905944056603403e-11,
+            "max_error_to_tolerance_ratio": 4.2329973949056733e-07
+          },
+          {
+            "analytical": [
+              3.6
+            ],
+            "central_difference": [
+              3.5999999999924976
+            ],
+            "max_absolute_error": 7.502443111206958e-12,
+            "max_error_to_tolerance_ratio": 1.0138436636786716e-07
+          }
+        ],
+        "rejected": false,
+        "error": null
+      },
+      "broken_square": {
+        "seed": [
+          1.0,
+          2.0
+        ],
+        "inputs": [
+          {
+            "analytical": [
+              1.5,
+              -1.6
+            ],
+            "central_difference": [
+              3.000000000019653,
+              -3.2000000000032
+            ],
+            "max_absolute_error": 1.6000000000031998,
+            "max_error_to_tolerance_ratio": 24242.424242449215
+          }
+        ],
+        "rejected": true,
+        "error": "\nNot equal to tolerance rtol=2e-05, atol=2e-06\n\u8f93\u5165 0 \u7684\u81ea\u52a8\u5fae\u5206\u4e0e\u4e2d\u5fc3\u5dee\u5206\u4e0d\u4e00\u81f4\nMismatched elements: 2 / 2 (100%)\nMax absolute difference: 1.6\nMax relative difference: 0.5\n x: array([ 1.5, -1.6])\n y: array([ 3. , -3.2])"
+      }
+    },
+    "inputs_parameters_gradients_and_adam_state_unchanged": true
+  }
+}

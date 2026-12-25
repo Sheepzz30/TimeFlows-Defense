@@ -1,0 +1,50 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 176
+skinparam backgroundColor white
+skinparam ArrowColor #374D61
+skinparam DefaultFontColor #182634
+skinparam ClassBackgroundColor #F1F6F9
+skinparam ClassBorderColor #587187
+skinparam ComponentBackgroundColor #F1F6F9
+skinparam PackageBackgroundColor #FBFCFE
+skinparam ParticipantBackgroundColor #EAF1F5
+skinparam ParticipantBorderColor #587187
+skinparam ActivityBackgroundColor #F1F6F9
+skinparam ConditionEndStyle diamond
+skinparam sequenceMessageAlign center
+skinparam nodesep 24
+skinparam ranksep 38
+hide circle
+class DataLoader {
+  + batch_size : int
+  + shuffle : bool
+  + __len__() : int
+  + __iter__()
+}
+class Dataset {
+  + features : ndarray
+  + targets : ndarray
+  + __len__() : int
+  + __getitem__(index)
+}
+abstract class "Optimizer\n{abstract}" as Opt {
+  + lr : float
+  + zero_grad()
+  + step()
+}
+class MBGD
+class Adam {
+  + state : dict
+  + step()
+}
+class Parameter
+DataLoader "0..*" -down-> "1" Dataset : dataset
+Opt <|-down- MBGD
+Opt <|-down- Adam
+Opt -down-> "0..*" Parameter : parameters {ordered}
+DataLoader -[hidden]right- Opt
+@enduml

@@ -1,0 +1,54 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 176
+skinparam backgroundColor white
+skinparam ArrowColor #374D61
+skinparam DefaultFontColor #182634
+skinparam ClassBackgroundColor #F1F6F9
+skinparam ClassBorderColor #587187
+skinparam ComponentBackgroundColor #F1F6F9
+skinparam PackageBackgroundColor #FBFCFE
+skinparam ParticipantBackgroundColor #EAF1F5
+skinparam ParticipantBorderColor #587187
+skinparam ActivityBackgroundColor #F1F6F9
+skinparam ConditionEndStyle diamond
+skinparam sequenceMessageAlign center
+skinparam nodesep 24
+skinparam ranksep 38
+hide circle
+abstract class "Module\n{abstract}" as M {
+  + forward(x) : Variable
+  + named_parameters()
+  + parameters()
+  + save_weights(path)
+  + load_weights(path)
+}
+class Sequential {
+  + forward(x) : Variable
+}
+class SteeringCNN {
+  + forward(image) : Variable
+}
+class Linear {
+  + forward(x) : Variable
+}
+class Conv2d {
+  + forward(x) : Variable
+}
+class "Parameter" as P
+M <|-down- SteeringCNN
+M <|-down- Sequential
+M <|-down- Linear
+M <|-down- Conv2d
+SteeringCNN *-right- "1" Sequential : network
+Sequential --> "0..*" M : layers {ordered, nonunique}
+Linear -down-> "1" P : weight
+Conv2d -down-> "1" P : weight
+note bottom of P
+  Linear 的 bias 为 0..1
+  Conv2d 的 bias 为 1
+end note
+@enduml

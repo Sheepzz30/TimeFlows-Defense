@@ -1,0 +1,42 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 176
+skinparam backgroundColor white
+skinparam ArrowColor #374D61
+skinparam DefaultFontColor #182634
+skinparam ClassBackgroundColor #F1F6F9
+skinparam ClassBorderColor #587187
+skinparam ComponentBackgroundColor #F1F6F9
+skinparam PackageBackgroundColor #FBFCFE
+skinparam ParticipantBackgroundColor #EAF1F5
+skinparam ParticipantBorderColor #587187
+skinparam ActivityBackgroundColor #F1F6F9
+skinparam ConditionEndStyle diamond
+skinparam sequenceMessageAlign center
+skinparam nodesep 24
+skinparam ranksep 38
+top to bottom direction
+component "课程应用\nIris、MNIST 与转向训练" as App
+component "课程拓展脚本\n图、梯度与训练诊断" as Diag
+package "TimeFlows" {
+  component "data.py\nDataset / DataLoader" as Data
+  component "layers.py\n模型层与 NPZ 接口" as Layer
+  component "optimizers.py\nMBGD / Adam" as Opt
+  component "graph.py / numerical.py\ntrace / to_dot / assert_gradcheck" as Inspect
+  component "functions.py / convolution.py\n可微运算、损失及窗口运算" as Ops
+  component "core.py\nVariable / Function / no_grad" as Core
+  Layer ..> Ops
+  Ops ..> Core
+  Opt ..> Core : 使用 Parameter
+  Inspect ..> Core : 图与梯度
+}
+App ..> Data : 批次
+App ..> Layer : 模型
+App ..> Opt : 优化
+Diag ..> Inspect : 调用诊断接口
+Diag ..> Layer : 构图与训练
+App -[hidden]right- Diag
+@enduml

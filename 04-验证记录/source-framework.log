@@ -1,0 +1,39 @@
+cwd=F:\综设\综设课题\项目文件\TimeFlows
+python -B -m unittest discover -s tests -v
+test_arithmetic_and_broadcast (test_timeflows.AutogradTests) ... ok
+test_branching_and_shared_variable (test_timeflows.AutogradTests) ... ok
+test_invalid_inputs (test_timeflows.AutogradTests) ... ok
+test_matmul (test_timeflows.AutogradTests) ... ok
+test_mean_squared_error (test_timeflows.AutogradTests) ... ok
+test_no_grad_nested_and_exception (test_timeflows.AutogradTests) ... ok
+test_numpy_left_operand (test_timeflows.AutogradTests) ... ok
+test_repeated_index_accumulates (test_timeflows.AutogradTests) ... ok
+test_reshape_transpose_and_sums (test_timeflows.AutogradTests) ... ok
+test_retained_graph_repeated_backward (test_timeflows.AutogradTests) ... ok
+test_reused_function_keeps_each_graphs_cache (test_timeflows.AutogradTests) ... ok
+test_scalar_and_numpy_integer_reduction_axes (test_timeflows.AutogradTests) ... ok
+test_softmax_and_cross_entropy (test_timeflows.AutogradTests) ... ok
+test_three_activations (test_timeflows.AutogradTests) ... ok
+test_conv_against_naive_forward (test_timeflows.ConvolutionTests) ... ok
+test_conv_all_gradients_stride_and_padding (test_timeflows.ConvolutionTests) ... ok
+test_conv_without_bias (test_timeflows.ConvolutionTests) ... ok
+test_empty_pool_and_flatten_batch (test_timeflows.ConvolutionTests) ... ok
+test_im2col_adjoint_overlap (test_timeflows.ConvolutionTests) ... ok
+test_max_and_average_pool_gradients_overlap (test_timeflows.ConvolutionTests) ... ok
+test_pool_forward_and_tie_rule (test_timeflows.ConvolutionTests) ... ok
+test_gradcheck_reports_wrong_gradient_without_touching_input (test_timeflows.DiagnosticTests) ... ok
+test_trace_keeps_shared_inputs_and_excludes_downstream (test_timeflows.DiagnosticTests) ... ok
+test_trace_leaf_and_deep_chain (test_timeflows.DiagnosticTests) ... ok
+test_adam_bias_correction (test_timeflows.TrainingTests) ... ok
+test_dataloader_full_coverage_and_reproducibility (test_timeflows.TrainingTests) ... ok
+test_failed_save_preserves_previous_weight_file (test_timeflows.TrainingTests) ... ok
+test_learn_known_linear_function (test_timeflows.TrainingTests) ... ok
+test_load_with_invalid_last_parameter_preserves_model (test_timeflows.TrainingTests) ... ok
+test_mbgd_update_and_clear (test_timeflows.TrainingTests) ... ok
+test_nested_parameters_and_weights_roundtrip (test_timeflows.TrainingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.168s
+
+OK
+exit=0

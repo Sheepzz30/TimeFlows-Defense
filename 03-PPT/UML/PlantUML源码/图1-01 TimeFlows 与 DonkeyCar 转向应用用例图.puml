@@ -1,0 +1,45 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 176
+skinparam backgroundColor white
+skinparam ArrowColor #374D61
+skinparam DefaultFontColor #182634
+skinparam ClassBackgroundColor #F1F6F9
+skinparam ClassBorderColor #587187
+skinparam ComponentBackgroundColor #F1F6F9
+skinparam PackageBackgroundColor #FBFCFE
+skinparam ParticipantBackgroundColor #EAF1F5
+skinparam ParticipantBorderColor #587187
+skinparam ActivityBackgroundColor #F1F6F9
+skinparam ConditionEndStyle diamond
+skinparam sequenceMessageAlign center
+skinparam nodesep 24
+skinparam ranksep 38
+left to right direction
+actor "模型开发者" as Dev
+actor "验收操作者" as Operator
+actor DonkeySim as Sim
+rectangle "TimeFlows 与课程应用" {
+  usecase "UC01 可微运算与求导" as A
+  usecase "UC02 训练、评估与管理模型" as B
+  usecase "UC03 采训并验证转向模型" as C
+  usecase "UC04 执行并验收闭环" as D
+  usecase "UC05 查看图与检验梯度" as E
+  usecase "UC06 复现并诊断训练异常" as F
+  A -[hidden]down- B
+  B -[hidden]down- E
+  E -[hidden]down- F
+  C -[hidden]down- D
+}
+Dev -- A
+Dev -- B
+Dev -- E
+Dev -- F
+Dev -- C
+C -- Sim
+D -- Sim
+Operator -right- D
+@enduml

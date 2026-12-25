@@ -1,0 +1,72 @@
+{
+  "nodes": {
+    "f0": {
+      "kind": "function",
+      "type": "Add",
+      "output": "v0"
+    },
+    "v0": {
+      "kind": "variable",
+      "name": "y",
+      "shape": [],
+      "creator": "f0"
+    },
+    "f1": {
+      "kind": "function",
+      "type": "Add",
+      "output": "v1"
+    },
+    "v1": {
+      "kind": "variable",
+      "name": null,
+      "shape": [],
+      "creator": "f1"
+    },
+    "f2": {
+      "kind": "function",
+      "type": "Mul",
+      "output": "v3"
+    },
+    "v3": {
+      "kind": "variable",
+      "name": null,
+      "shape": [],
+      "creator": "f2"
+    },
+    "f3": {
+      "kind": "function",
+      "type": "Mul",
+      "output": "v4"
+    },
+    "v4": {
+      "kind": "variable",
+      "name": "a",
+      "shape": [],
+      "creator": "f3"
+    },
+    "v2": {
+      "kind": "variable",
+      "name": "x",
+      "shape": [],
+      "creator": null
+    }
+  },
+  "ordered_inputs": {
+    "f0": [
+      "v1",
+      "v2"
+    ],
+    "f1": [
+      "v3",
+      "v4"
+    ],
+    "f2": [
+      "v4",
+      "v4"
+    ],
+    "f3": [
+      "v2",
+      "v2"
+    ]
+  }
+}

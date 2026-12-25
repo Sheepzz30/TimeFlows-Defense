@@ -1,0 +1,35 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 176
+skinparam backgroundColor white
+skinparam ArrowColor #374D61
+skinparam DefaultFontColor #182634
+skinparam ClassBackgroundColor #F1F6F9
+skinparam ClassBorderColor #587187
+skinparam ComponentBackgroundColor #F1F6F9
+skinparam PackageBackgroundColor #FBFCFE
+skinparam ParticipantBackgroundColor #EAF1F5
+skinparam ParticipantBorderColor #587187
+skinparam ActivityBackgroundColor #F1F6F9
+skinparam ConditionEndStyle diamond
+skinparam sequenceMessageAlign center
+skinparam nodesep 24
+skinparam ranksep 38
+top to bottom direction
+rectangle "外部接口\nDonkeySim TCP 与本机 Web 控制页" as External
+rectangle "课程应用\nIris/MNIST · 转向采训与推理 · 拓展实验" as App
+rectangle "公共接口\n从 timeflows 导入变量、层、优化与检查接口" as API
+rectangle "训练支撑与诊断\ndata · layers · optimizers · graph · numerical" as Service
+rectangle "可微运算与自动微分内核\nfunctions · convolution · core" as Core
+rectangle "数组与存储\nNumPy ndarray、矩阵运算和 NPZ" as NumPy
+External <--> App : 转向应用交换状态与控制
+App ..> API : 导入
+API ..> Service : 导出
+API ..> Core : 导出
+Service ..> Core : 层调用算子，诊断读图及反传
+Core ..> NumPy : 数组运算
+Service ..> NumPy : 数据与 NPZ
+@enduml

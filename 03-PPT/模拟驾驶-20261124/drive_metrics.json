@@ -1,0 +1,26 @@
+{
+  "framework": "TimeFlows",
+  "scene": "warehouse",
+  "camera_only_steering": true,
+  "started_via_donkeycar_web": true,
+  "stopped_from_web": false,
+  "fixed_throttle": 0.18,
+  "requested_laps": 1,
+  "completed_laps": 1,
+  "track_nodes": 173,
+  "progress_nodes": 173,
+  "processed_frames": 514,
+  "sim_seconds": 25.64999967813491,
+  "mean_abs_cte_unity_units": 0.23434442062504365,
+  "max_abs_cte_unity_units": 1.99133133888245,
+  "collision": null,
+  "passed": true,
+  "model_sha256": "5cc32662a052c678c9aee2a872963444824dbe5e3c36bc821e85d03e202b648c",
+  "drive_telemetry_sha256": "8719b158603dfd5ee65ef0640e472cb0a6543056a8235aae3b868e0fd1fa3f8e",
+  "drive_final_camera_sha256": "0800f2499601f40139567eb709fb18d211995fb647eadec1796ccd1a60292a17",
+  "training": {
+    "selected_epoch": 44,
+    "csv_sha256": "5c097866905ca57842f60816da8041e95705625c297273634a641c8a4823c2b8"
+  },
+  "verification_sha256": "316cc662262b2ed2d4fddf85ce81453e4f491c199a80ee692ae189faa2b3a3b4"
+}

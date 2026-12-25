@@ -1,0 +1,58 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 176
+skinparam backgroundColor white
+skinparam ArrowColor #374D61
+skinparam DefaultFontColor #182634
+skinparam ClassBackgroundColor #F1F6F9
+skinparam ClassBorderColor #587187
+skinparam ComponentBackgroundColor #F1F6F9
+skinparam PackageBackgroundColor #FBFCFE
+skinparam ParticipantBackgroundColor #EAF1F5
+skinparam ParticipantBorderColor #587187
+skinparam ActivityBackgroundColor #F1F6F9
+skinparam ConditionEndStyle diamond
+skinparam sequenceMessageAlign center
+skinparam nodesep 24
+skinparam ranksep 38
+hide circle
+abstract class "Function\n{abstract}" as Fn {
+  + forward(*inputs)
+  + backward(gradient)
+}
+package "functions.py" {
+  class Add {
+    + forward(x, y)
+    + backward(g)
+  }
+  class MatMul
+  class SoftmaxCrossEntropy
+}
+package "convolution.py" {
+  class Conv2d {
+    + stride
+    + padding
+    + forward(x, weight, bias)
+    + backward(g)
+  }
+  class Pool2d {
+    + kernel
+    + stride
+    + mode
+    + forward(x)
+    + backward(g)
+  }
+}
+Fn <|-down- Add
+Fn <|-down- MatMul
+Fn <|-down- SoftmaxCrossEntropy
+Fn <|-down- Conv2d
+Fn <|-down- Pool2d
+note bottom of Pool2d
+  max_pool2d / avg_pool2d
+  按 mode 调用同一节点类型
+end note
+@enduml

@@ -1,0 +1,49 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 176
+skinparam backgroundColor white
+skinparam ArrowColor #374D61
+skinparam DefaultFontColor #182634
+skinparam ClassBackgroundColor #F1F6F9
+skinparam ClassBorderColor #587187
+skinparam ComponentBackgroundColor #F1F6F9
+skinparam PackageBackgroundColor #FBFCFE
+skinparam ParticipantBackgroundColor #EAF1F5
+skinparam ParticipantBorderColor #587187
+skinparam ActivityBackgroundColor #F1F6F9
+skinparam ConditionEndStyle diamond
+skinparam sequenceMessageAlign center
+skinparam nodesep 24
+skinparam ranksep 38
+actor "操作者" as H
+participant "Web 控制器" as W
+participant "drive()" as D
+participant "TimeFlowsPilot" as P
+participant "DonkeySim" as S
+D -> P : 重载权重，油门 0.18
+D -> S : 制动等待
+H -> W : 选择 Full (A)uto
+loop 等待自动模式
+  D -> W : run_threaded(frame)
+  W --> D : mode
+end
+loop 逐帧控制
+  S --> D : 相机帧和遥测
+  D -> P : run(frame)
+  P --> D : angle, throttle
+  break 推理异常
+    D -> D : 抛出异常，外层制动
+  end
+  D -> D : 记录遥测
+  break 达成目标或触发停止
+    D -> D : 保存最终画面
+  end
+  D -> S : control(angle, throttle)
+end
+D -> S : control(0, 0, brake=1)
+D -> P : shutdown()
+D -> D : 发布证据及模型指纹
+@enduml

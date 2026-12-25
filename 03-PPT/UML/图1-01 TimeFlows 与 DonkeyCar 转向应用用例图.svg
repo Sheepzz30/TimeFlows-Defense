@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="486" viewBox="0 0 820 486">
+  <title>TimeFlows 与 DonkeyCar 转向应用用例图</title>
+  <desc>三种外部参与者与六项用例。实线表示关联。</desc>
+  <defs>
+    <g id="actor" fill="none" stroke="#34495d" stroke-width="2.1" stroke-linecap="round">
+      <circle cy="-20" r="8"/>
+      <path d="M0 -12V10M-15 -3H15M0 10L-10 25M0 10L10 25"/>
+    </g>
+  </defs>
+  <rect width="820" height="486" fill="white"/>
+  <rect x="174" y="16" width="472" height="452" fill="#fff" stroke="#536d81" stroke-width="1.5"/>
+  <rect x="190" y="58" width="440" height="252" rx="5" fill="#f4f7f9"/>
+  <rect x="190" y="318" width="440" height="132" rx="5" fill="#f4f7f9"/>
+  <g font-family="Microsoft YaHei, sans-serif" fill="#182634" text-anchor="middle">
+    <text x="410" y="45" font-size="21" font-weight="bold">TimeFlows 与课程应用</text>
+    <text x="410" y="81" font-size="16">框架与诊断</text>
+    <text x="410" y="341" font-size="16">转向应用</text>
+  </g>
+  <g fill="none" stroke="#536d81" stroke-width="1.4">
+    <path d="M96 198L239 116M96 198L239 170M96 198L239 224M96 198L239 278M100 202L240 376"/>
+    <path d="M96 425H240M723 402L581 376M723 402L581 425"/>
+  </g>
+  <g fill="#e9f1f6" stroke="#536d81" stroke-width="1.4">
+    <ellipse cx="410" cy="116" rx="172" ry="21"/>
+    <ellipse cx="410" cy="170" rx="172" ry="21"/>
+    <ellipse cx="410" cy="224" rx="172" ry="21"/>
+    <ellipse cx="410" cy="278" rx="172" ry="21"/>
+    <ellipse cx="410" cy="376" rx="172" ry="21"/>
+    <ellipse cx="410" cy="425" rx="172" ry="21"/>
+  </g>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="19" fill="#182634" text-anchor="middle" dominant-baseline="middle">
+    <text x="410" y="117">UC01 可微运算与求导</text>
+    <text x="410" y="171">UC02 训练、评估与管理模型</text>
+    <text x="410" y="225">UC05 查看图与检验梯度</text>
+    <text x="410" y="279">UC06 复现并诊断训练异常</text>
+    <text x="410" y="377">UC03 采训并验证转向模型</text>
+    <text x="410" y="426">UC04 执行并验收闭环</text>
+    <text x="78" y="236">模型开发者</text>
+    <text x="78" y="463">验收操作者</text>
+    <text x="741" y="440">DonkeySim</text>
+  </g>
+  <use href="#actor" x="78" y="198" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#actor"/>
+  <use href="#actor" x="78" y="425" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#actor"/>
+  <use href="#actor" x="741" y="402" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#actor"/>
+</svg>

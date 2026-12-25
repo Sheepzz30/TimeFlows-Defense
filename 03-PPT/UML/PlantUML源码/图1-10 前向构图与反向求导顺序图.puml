@@ -1,0 +1,56 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 176
+skinparam backgroundColor white
+skinparam ArrowColor #374D61
+skinparam DefaultFontColor #182634
+skinparam ClassBackgroundColor #F1F6F9
+skinparam ClassBorderColor #587187
+skinparam ComponentBackgroundColor #F1F6F9
+skinparam PackageBackgroundColor #FBFCFE
+skinparam ParticipantBackgroundColor #EAF1F5
+skinparam ParticipantBorderColor #587187
+skinparam ActivityBackgroundColor #F1F6F9
+skinparam ConditionEndStyle diamond
+skinparam sequenceMessageAlign center
+skinparam nodesep 24
+skinparam ranksep 38
+actor "开发者" as Dev
+participant "op : Function" as Op
+participant "node : Function" as Node
+participant "out : Variable" as Out
+participant "input : Variable" as In
+group 前向
+  Dev -> Op : __call__(*values)
+  alt 算子已记录输出引用
+    Op -> Op : 浅复制为新 node
+  else 首次记录计算图
+    Op -> Op : node 指向自身
+  end
+  Op -> Node : forward(*arrays)
+  Node --> Op : result
+  Op -> Out : 包装 result
+  opt 开启建图且有可求导输入
+    Op -> Node : 登记输入、代次和输出弱引用
+    Op -> Out : 设置 creator 和代次
+  end
+  Op --> Dev : out
+end
+group 合法种子下的一阶反向
+  Dev -> Out : backward(grad, retain_grad)
+  loop 非叶子输出的待处理算子
+    Out -> Node : backward(output_gradient)
+    activate Node
+    Node --> Out : 局部输入梯度
+    deactivate Node
+    alt 贡献流向叶子
+      Out -> In : 累加 grad
+    else 贡献流向中间变量
+      Out -> Out : 累加 adjoints，登记其 creator
+    end
+  end
+end
+@enduml

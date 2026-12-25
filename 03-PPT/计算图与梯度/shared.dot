@@ -1,0 +1,24 @@
+digraph TimeFlows {
+  rankdir=LR;
+  f0 [label="Add", shape=box];
+  v1 -> f0 [label="0"];
+  v2 -> f0 [label="1"];
+  f0 -> v0;
+  v0 [label="y\nshape=()", shape=ellipse];
+  f1 [label="Add", shape=box];
+  v3 -> f1 [label="0"];
+  v4 -> f1 [label="1"];
+  f1 -> v1;
+  v1 [label="v1\nshape=()", shape=ellipse];
+  f2 [label="Mul", shape=box];
+  v4 -> f2 [label="0"];
+  v4 -> f2 [label="1"];
+  f2 -> v3;
+  v3 [label="v3\nshape=()", shape=ellipse];
+  f3 [label="Mul", shape=box];
+  v2 -> f3 [label="0"];
+  v2 -> f3 [label="1"];
+  f3 -> v4;
+  v4 [label="a\nshape=()", shape=ellipse];
+  v2 [label="x\nshape=()", shape=ellipse];
+}
